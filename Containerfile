@@ -39,7 +39,8 @@ RUN /usr/sbin/usermod -l $USER $OLDUSER \
 # │ APPLICATION        │
 # ╰――――――――――――――――――――╯
 WORKDIR /home/${USER}
-RUN ln -fsv /mnt/volumes/configuration/_gitconfig .gitconfig
+RUN ln -fsv /mnt/volumes/configuration/_gitconfig .gitconfig \
+ && rm /etc/services.d/dashboard/down
 
 # ╭――――――――――――――――――――╮
 # │ CONTRACT           │
